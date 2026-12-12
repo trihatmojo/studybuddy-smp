@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>StudyBuddy SMP — My World, My Code</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#1e1b4b 0%,#0f172a 50%,#020617 100%);color:#f8fafc;min-height:100vh;padding:18px 14px 56px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto}
+.glass{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.18);border-radius:20px;backdrop-filter:blur(10px)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#34d399);display:grid;place-items:center;font-size:22px;color:#020617;font-weight:800}
+h1{font-size:1.15rem;font-weight:800;display:inline;margin-right:8px}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid rgba(129,140,248,.35)}
+.sub{font-size:.78rem;color:#94a3b8;margin-top:2px}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.pill{padding:7px 12px;border-radius:12px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.xp{color:#fcd34d}.lv{color:#6ee7b7}
+button{cursor:pointer;font:inherit;border:none;color:inherit;transition:.18s}
+.icon-btn{padding:8px 10px;border-radius:12px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.2);font-size:.9rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;margin-bottom:18px}
+.tab{padding:10px 6px;border-radius:14px;background:transparent;color:#cbd5e1;font-size:.82rem;font-weight:700}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{padding:20px}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.mode{padding:6px 13px;border-radius:999px;font-size:.75rem;font-weight:700;background:#1e293b;color:#cbd5e1}
+.mode.active{background:#4f46e5;color:#fff}
+.ring-box{position:relative;width:210px;height:210px;margin:6px auto;display:grid;place-items:center}
+.ring-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-txt{position:absolute;text-align:center}
+.time{font-size:2.8rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.status{font-size:.76rem;color:#a5b4fc;margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.btn-pri{padding:11px 22px;border-radius:14px;background:#4f46e5;color:#fff;font-weight:700;font-size:.86rem}
+.btn-sec{padding:11px 16px;border-radius:14px;background:#1e293b;color:#e2e8f0;font-weight:600;font-size:.84rem}
+.btn-ok{padding:11px 16px;border-radius:14px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;font-size:.84rem}
+.sec-title{font-size:.88rem;font-weight:700;margin-bottom:12px}
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subj{padding:10px 12px;border-radius:12px;text-align:left;font-size:.8rem;font-weight:600;background:rgba(30,41,59,.75);border:1px solid #334155;color:#cbd5e1}
+.subj.active{background:rgba(99,102,241,.22);border-color:#818cf8;color:#fff}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mini-box{background:rgba(2,6,23,.55);border:1px solid #1e293b;border-radius:14px;padding:12px}
+.mini-lbl{font-size:.72rem;color:#94a3b8}.mini-val{font-size:1.5rem;font-weight:800;margin-top:2px}
+.q-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.q-filters{display:flex;flex-wrap:wrap;gap:6px}
+.bar-bg{height:8px;border-radius:999px;background:#1e293b;overflow:hidden;margin:6px 0 16px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#6366f1,#34d399);transition:width .3s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{padding:13px 14px;border-radius:14px;text-align:left;background:rgba(2,6,23,.6);border:1px solid #334155;font-size:.86rem;display:flex;gap:10px;align-items:flex-start}
+.opt.right{background:rgba(16,185,129,.2);border-color:#34d399;color:#d1fae5}
+.opt.wrong{background:rgba(244,63,94,.2);border-color:#fb7185;color:#ffe4e6}
+.explain{margin-top:14px;padding:14px;border-radius:14px;font-size:.84rem;background:rgba(16,185,129,.1);border:1px solid rgba(52,211,153,.35)}
+.explain.warn{background:rgba(245,158,11,.1);border-color:rgba(251,191,36,.35)}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;background:rgba(2,6,23,.75);border:1px solid #334155;color:#f8fafc;font:inherit;font-size:.85rem}
+.field{margin-bottom:11px}
+label.lbl{display:block;font-size:.74rem;color:#94a3b8;margin-bottom:4px}
+.note-card{padding:14px;margin-bottom:10px}
+.note-card.pinned{border-color:rgba(251,191,36,.45)}
+.note-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.chart-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:185px;padding-top:18px}
+.bar-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:6px}
+.bar-rect{width:100%;max-width:52px;border-radius:10px 10px 4px 4px;transition:height .35s;min-height:6px}
+.bar-lbl{font-size:.72rem;color:#cbd5e1;text-align:center}.bar-num{font-size:.72rem;font-weight:700;color:#94a3b8}
+.m-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(2,6,23,.6);border:1px solid #1e293b;margin-bottom:8px;font-size:.82rem}
+.m-done{text-decoration:line-through;color:#64748b}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid rgba(129,140,248,.5);padding:10px 16px;border-radius:12px;font-size:.84rem;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.45);z-index:50}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <div><h1>StudyBuddy SMP</h1><span class="badge">My World, My Code</span></div>
+        <div class="sub">Pendamping fokus, kuis cepat &amp; catatan kelas 9</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="glass pill"><span id="hdr-xp" class="xp">0 XP</span><span>|</span><span id="hdr-lv" class="lv">Lv. 1</span></div>
+      <button id="btn-sound" type="button" class="icon-btn" title="Suara">🔊</button>
+    </div>
+  </header>
+  <nav class="glass" role="tablist">
+    <button type="button" class="tab" data-tab="focus" aria-selected="true">⏱ Fokus</button>
+    <button type="button" class="tab" data-tab="quiz" aria-selected="false">🧠 Kuis</button>
+    <button type="button" class="tab" data-tab="notes" aria-selected="false">📝 Catatan</button>
+    <button type="button" class="tab" data-tab="progress" aria-selected="false">📊 Progres</button>
+  </nav>
+  <div id="toast" class="toast hidden"></div>
+  <section id="view-focus" class="panel">
+    <div class="grid2">
+      <div class="glass card">
+        <div class="modes">
+          <button type="button" class="mode active" data-mode="focus">Fokus 25m</button>
+          <button type="button" class="mode" data-mode="short">Istirahat 5m</button>
+          <button type="button" class="mode" data-mode="long">Istirahat 15m</button>
+        </div>
+        <div class="ring-box">
+          <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="12"/><circle id="ring" cx="110" cy="110" r="96" fill="none" stroke="#818cf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"/></svg>
+          <div class="ring-txt"><div id="t-disp" class="time">25:00</div><div id="t-stat" class="status">Siap fokus Matematika</div></div>
+        </div>
+        <div class="controls">
+          <button id="btn-start" type="button" class="btn-pri">Mulai</button>
+          <button id="btn-reset" type="button" class="btn-sec">Reset</button>
+          <button id="btn-done" type="button" class="btn-ok">Selesai (+25 XP)</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="glass card">
+          <div class="sec-title">Pilih Mata Pelajaran</div>
+          <div class="subj-grid">
+            <button type="button" class="subj active" data-s="Matematika">Matematika</button>
+            <button type="button" class="subj" data-s="IPA">IPA</button>
+            <button type="button" class="subj" data-s="Informatika">Informatika</button>
+            <button type="button" class="subj" data-s="Bahasa Inggris">Bahasa Inggris</button>
+          </div>
+        </div>
+        <div class="glass card">
+          <div class="sec-title">Ringkasan Hari Ini</div>
+          <div class="mini-stats">
+            <div class="mini-box"><div class="mini-lbl">Sesi Selesai</div><div id="st-ses" class="mini-val">0</div></div>
+            <div class="mini-box"><div class="mini-lbl">Menit Fokus</div><div id="st-min" class="mini-val" style="color:#34d399">0</div></div>
+          </div>
+          <p class="sub">Setiap sesi fokus memberi +25 XP dan memperbarui grafik progres belajar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="view-quiz" class="panel hidden">
+    <div class="glass card">
+      <div class="q-head">
+        <div><div class="sec-title" style="margin:0">Kuis Kilat SMP Kelas 9</div><div class="sub">Jawab benar untuk +20 XP &amp; baca pembahasan</div></div>
+        <div class="q-filters">
+          <button type="button" class="mode active" data-qf="Semua">Semua</button>
+          <button type="button" class="mode" data-qf="Matematika">Matematika</button>
+          <button type="button" class="mode" data-qf="IPA">IPA</button>
+          <button type="button" class="mode" data-qf="Informatika">Informatika</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.76rem;color:#94a3b8"><span id="q-cnt">Soal 1 dari 12</span><span id="q-scr" style="color:#6ee7b7;font-weight:700">Skor: 0</span></div>
+      <div class="bar-bg"><div id="q-bar" class="bar-fill" style="width:8%"></div></div>
+      <div id="q-body">
+        <span id="q-tag" class="badge">Matematika</span>
+        <h2 id="q-txt" style="font-size:1.05rem;margin-top:10px"></h2>
+        <div id="q-opts" class="opts"></div>
+        <div id="q-exp" class="explain hidden"></div>
+        <div style="text-align:right;margin-top:14px"><button id="btn-next" type="button" class="btn-pri hidden">Soal Berikutnya →</button></div>
+      </div>
+      <div id="q-done" class="hidden" style="text-align:center;padding:24px 0">
+        <div style="font-size:2.4rem">🏆</div>
+        <h3 style="margin:8px 0">Kuis Selesai!</h3>
+        <p id="q-sum" class="sub" style="margin-bottom:16px"></p>
+        <button id="btn-re" type="button" class="btn-pri">Main Lagi</button>
+      </div>
+    </div>
+  </section>
+  <section id="view-notes" class="panel hidden">
+    <div class="grid2">
+      <form id="n-form" class="glass card">
+        <div class="sec-title">Tambah Catatan Baru</div>
+        <div class="field"><label class="lbl" for="n-title">Judul Materi</label><input id="n-title" placeholder="Contoh: Rumus Persamaan Kuadrat"/></div>
+        <div class="field"><label class="lbl" for="n-subj">Mata Pelajaran</label><select id="n-subj"><option>Matematika</option><option>IPA</option><option>Informatika</option><option>Bahasa Inggris</option></select></div>
+        <div class="field"><label class="lbl" for="n-body">Ringkasan / Rumus</label><textarea id="n-body" rows="4" placeholder="Tulis poin penting..."></textarea></div>
+        <button type="submit" class="btn-pri" style="width:100%">Simpan Catatan (+10 XP)</button>
+      </form>
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input id="n-search" placeholder="Cari catatan..."/>
+          <select id="n-filter" style="width:auto"><option value="Semua">Semua</option><option>Matematika</option><option>IPA</option><option>Informatika</option><option>Bahasa Inggris</option></select>
+        </div>
+        <div id="n-list"></div>
+      </div>
+    </div>
+  </section>
+  <section id="view-progress" class="panel hidden">
+    <div class="kpis">
+      <div class="glass card" style="padding:14px"><div class="mini-lbl">Menit Fokus</div><div id="k-min" class="mini-val">0 m</div></div>
+      <div class="glass card" style="padding:14px"><div class="mini-lbl">Akurasi Kuis</div><div id="k-acc" class="mini-val" style="color:#34d399">0%</div></div>
+      <div class="glass card" style="padding:14px"><div class="mini-lbl">Catatan</div><div id="k-not" class="mini-val" style="color:#a5b4fc">0</div></div>
+      <div class="glass card" style="padding:14px"><div class="mini-lbl">Level</div><div id="k-lv" class="mini-val" style="color:#fcd34d">Lv. 1</div></div>
+    </div>
+    <div class="grid2">
+      <div class="glass card">
+        <div class="sec-title">Menit Fokus per Mata Pelajaran</div>
+        <div id="chart-bars" class="chart-bars"></div>
+      </div>
+      <div class="glass card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div class="sec-title" style="margin:0">Misi Belajar Hari Ini</div><span id="m-rat" style="font-size:.78rem;color:#6ee7b7;font-weight:700">0/3</span></div>
+        <div class="bar-bg" style="height:6px"><div id="m-bar" class="bar-fill" style="width:0%"></div></div>
+        <div id="m-list"></div>
+        <form id="m-form" style="display:flex;gap:8px;margin-top:10px">
+          <input id="m-in" placeholder="Tambah misi baru..."/>
+          <button type="submit" class="btn-ok" style="padding:8px 14px">Tambah</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  const KEY='studybuddy_smp_offline_v1',C=2*Math.PI*96;
+  const MODES={focus:{l:'Fokus',s:1500},short:{l:'Istirahat',s:300},long:{l:'Istirahat Panjang',s:900}};
+  const BANK=[
+    {s:'Matematika',q:'Akar-akar persamaan kuadrat x² - 5x + 6 = 0 adalah...',o:['x = 2 dan x = 3','x = -2 dan x = -3','x = 1 dan x = 6','x = -1 dan x = 6'],a:0,e:'Faktorkan (x - 2)(x - 3) = 0 sehingga x = 2 dan x = 3.'},
+    {s:'Matematika',q:'Nilai dari 2³ × 2⁴ adalah...',o:['2⁷ = 128','2¹² = 4096','4⁷ = 16384','2¹ = 2'],a:0,e:'Basis sama: pangkat dijumlahkan, 2³⁺⁴ = 2⁷ = 128.'},
+    {s:'Matematika',q:'Segitiga siku-siku dengan sisi tegak 6 cm dan 8 cm memiliki sisi miring...',o:['10 cm','12 cm','14 cm','9 cm'],a:0,e:'Pythagoras: √(6² + 8²) = √100 = 10 cm.'},
+    {s:'Matematika',q:'Bayangan titik A(3, -2) dicerminkan terhadap sumbu X adalah...',o:['(3, 2)','(-3, -2)','(-3, 2)','(-2, 3)'],a:0,e:'Refleksi sumbu X mengubah (x, y) menjadi (x, -y).'},
+    {s:'IPA',q:'Resistor 10 Ω dialiri arus 2 A. Tegangan listriknya menurut Hukum Ohm adalah...',o:['20 V','5 V','12 V','0,2 V'],a:0,e:'Hukum Ohm: V = I × R = 2 × 10 = 20 V.'},
+    {s:'IPA',q:'Persilangan monohibrid dominan penuh Aa × Aa menghasilkan rasio fenotipe...',o:['3 : 1','1 : 1','1 : 2 : 1','2 : 1'],a:0,e:'Genotipe AA, Aa, Aa, aa → 3 dominan : 1 resesif.'},
+    {s:'IPA',q:'Dua hambatan 6 Ω disusun paralel. Hambatan penggantinya adalah...',o:['3 Ω','12 Ω','6 Ω','1,5 Ω'],a:0,e:'1/Rp = 1/6 + 1/6 = 2/6, sehingga Rp = 3 Ω.'},
+    {s:'IPA',q:'Jamur yang berperan dalam fermentasi tempe adalah...',o:['Rhizopus oryzae','Lactobacillus bulgaricus','Saccharomyces cerevisiae','Acetobacter xylinum'],a:0,e:'Tempe difermentasi oleh Rhizopus oryzae.'},
+    {s:'Informatika',q:'Bentuk bilangan biner dari angka desimal 13 adalah...',o:['1101','1011','1110','1001'],a:0,e:'13 = 8 + 4 + 0 + 1 = 1101₂.'},
+    {s:'Informatika',q:'Dalam flowchart, simbol belah ketupat menyatakan...',o:['Keputusan (if/else)','Mulai/Selesai','Proses','Input/Output'],a:0,e:'Belah ketupat dipakai untuk percabangan kondisi Ya/Tidak.'},
+    {s:'Informatika',q:'Tag HTML untuk membuat tautan (link) adalah...',o:['<a>','<link>','<href>','<url>'],a:0,e:'Tag <a> dengan atribut href membuat hyperlink.'},
+    {s:'Informatika',q:'Struktur data berprinsip LIFO (Last In, First Out) disebut...',o:['Stack','Queue','Array','Tree'],a:0,e:'Pada Stack, elemen terakhir masuk keluar pertama kali.'}
+  ];
+  const DEF={xp:0,sound:true,ses:0,mins:{Matematika:0,IPA:0,Informatika:0,'Bahasa Inggris':0},qa:0,qc:0,notes:[
+    {id:'n1',t:'Rumus Cepat Persamaan Kuadrat',s:'Matematika',b:'ax² + bx + c = 0. Diskriminan D = b² - 4ac. D > 0 dua akar real, D = 0 akar kembar.',p:true},
+    {id:'n2',t:'Hukum Ohm & Daya Listrik',s:'IPA',b:'V = I × R. Seri: R1 + R2. Paralel: 1/Rp = 1/R1 + 1/R2. Daya P = V × I.',p:false},
+    {id:'n3',t:'Konversi Desimal ke Biner',s:'Informatika',b:'Bagi desimal dengan 2 berulang kali, lalu baca sisa baginya dari bawah ke atas.',p:false}
+  ],missions:[
+    {id:'m1',t:'Selesaikan 1 sesi Fokus Pomodoro',d:false},
+    {id:'m2',t:'Jawab minimal 4 soal Kuis Kilat',d:false},
+    {id:'m3',t:'Simpan 1 catatan rangkuman baru',d:false}
+  ]};
+  let st=(function(){try{const r=localStorage.getItem(KEY);return r?Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(r)):JSON.parse(JSON.stringify(DEF))}catch(e){return JSON.parse(JSON.stringify(DEF))}})();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  let mode='focus',subj='Matematika',rem=MODES.focus.s,tid=null,actx=null,qf='Semua',ql=[],qi=0,qs=0,qlock=false,tt=null;
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const toast=m=>{$('toast').textContent=m;$('toast').classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.add('hidden'),2600)};
+  const chime=()=>{if(!st.sound)return;try{const X=window.AudioContext||window.webkitAudioContext;if(!X)return;if(!actx)actx=new X();if(actx.state==='suspended')actx.resume();const n=actx.currentTime;[523,659,784].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(f,n+i*.1);g.gain.setValueAtTime(.001,n+i*.1);g.gain.exponentialRampToValueAtTime(.12,n+i*.1+.03);g.gain.exponentialRampToValueAtTime(.001,n+i*.1+.3);o.connect(g);g.connect(actx.destination);o.start(n+i*.1);o.stop(n+i*.1+.32)})}catch(e){}};
+  const lv=x=>Math.floor(x/100)+1;
+  const rHdr=()=>{$('hdr-xp').textContent=st.xp+' XP';$('hdr-lv').textContent='Lv. '+lv(st.xp);$('btn-sound').textContent=st.sound?'🔊':'🔇'};
+  const rTim=()=>{const tot=MODES[mode].s;$('t-disp').textContent=String(Math.floor(rem/60)).padStart(2,'0')+':'+String(rem%60).padStart(2,'0');$('ring').style.strokeDashoffset=String(C*(1-rem/tot));$('t-stat').textContent=(tid?MODES[mode].l:'Siap '+MODES[mode].l.toLowerCase())+' · '+subj;$('btn-start').textContent=tid?'Jeda':'Mulai';$('st-ses').textContent=st.ses;$('st-min').textContent=Object.values(st.mins).reduce((a,b)=>a+b,0)};
+  const stop=()=>{if(tid){clearInterval(tid);tid=null}};
+  const doneSes=()=>{stop();chime();if(mode==='focus'){st.ses++;st.mins[subj]=(st.mins[subj]||0)+25;st.xp+=25;const m=st.missions.find(x=>x.id==='m1');if(m)m.d=true;save();rHdr();rProg();toast('Sesi '+subj+' selesai! +25 XP')}else{toast('Istirahat selesai! Siap fokus lagi.')}rem=MODES[mode].s;rTim()};
+  const startQ=f=>{qf=f;ql=f==='Semua'?[...BANK]:BANK.filter(x=>x.s===f);qi=0;qs=0;document.querySelectorAll('[data-qf]').forEach(b=>b.classList.toggle('active',b.dataset.qf===f));$('q-body').classList.remove('hidden');$('q-done').classList.add('hidden');rQ()};
+  const rQ=()=>{const it=ql[qi];if(!it)return;qlock=false;$('q-cnt').textContent='Soal '+(qi+1)+' dari '+ql.length;$('q-scr').textContent='Skor: '+qs;$('q-bar').style.width=Math.round(((qi+1)/ql.length)*100)+'%';$('q-tag').textContent=it.s;$('q-txt').textContent=it.q;$('q-exp').classList.add('hidden');$('btn-next').classList.add('hidden');const w=$('q-opts');w.innerHTML='';it.o.forEach((txt,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<strong>'+String.fromCharCode(65+i)+'.</strong><span>'+esc(txt)+'</span>';b.addEventListener('click',()=>ansQ(i));w.appendChild(b)})};
+  const ansQ=i=>{if(qlock)return;qlock=true;const it=ql[qi],ok=i===it.a;st.qa++;if(ok){qs++;st.qc++;st.xp+=20;chime()}if(st.qa>=4){const m=st.missions.find(x=>x.id==='m2');if(m)m.d=true}save();rHdr();rProg();$('q-opts').querySelectorAll('button').forEach((b,idx)=>{b.disabled=true;if(idx===it.a)b.classList.add('right');else if(idx===i)b.classList.add('wrong')});const e=$('q-exp');e.className='explain'+(ok?'':' warn');e.innerHTML='<strong>'+(ok?'Benar! +20 XP':'Belum tepat:')+'</strong> '+esc(it.e);e.classList.remove('hidden');$('q-scr').textContent='Skor: '+qs;$('btn-next').textContent=qi+1>=ql.length?'Lihat Hasil':'Soal Berikutnya →';$('btn-next').classList.remove('hidden')};
+  const rNotes=()=>{const q=$('n-search').value.trim().toLowerCase(),f=$('n-filter').value,w=$('n-list');const arr=st.notes.filter(n=>f==='Semua'||n.s===f).filter(n=>!q||n.t.toLowerCase().includes(q)||n.b.toLowerCase().includes(q)).sort((a,b)=>Number(b.p)-Number(a.p));w.innerHTML='';if(!arr.length){w.innerHTML='<div class="glass card sub" style="text-align:center">Belum ada catatan cocok.</div>';return}arr.forEach(n=>{const d=document.createElement('div');d.className='glass note-card'+(n.p?' pinned':'');d.innerHTML='<div class="note-top"><div><span class="badge">'+esc(n.s)+'</span><div style="font-weight:700;margin-top:6px">'+esc(n.t)+'</div></div><div><button type="button" data-pin="'+n.id+'" class="icon-btn" style="padding:4px 7px">'+(n.p?'📌':'📍')+'</button> <button type="button" data-del="'+n.id+'" class="icon-btn" style="padding:4px 7px">🗑</button></div></div><div class="sub" style="color:#cbd5e1;white-space:pre-line">'+esc(n.b)+'</div>';w.appendChild(d)});w.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',()=>{const t=st.notes.find(x=>x.id===b.dataset.pin);if(t){t.p=!t.p;save();rNotes()}}));w.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{st.notes=st.notes.filter(x=>x.id!==b.dataset.del);save();rNotes();rProg();toast('Catatan dihapus.')}))};
+  const rProg=()=>{const tot=Object.values(st.mins).reduce((a,b)=>a+b,0),acc=st.qa?Math.round((st.qc/st.qa)*100):0;$('k-min').textContent=tot+' m';$('k-acc').textContent=acc+'%';$('k-not').textContent=st.notes.length;$('k-lv').textContent='Lv. '+lv(st.xp);const cols=['#818cf8','#34d399','#38bdf8','#fbbf24'],keys=Object.keys(st.mins),mx=Math.max(50,...Object.values(st.mins));$('chart-bars').innerHTML=keys.map((k,i)=>{const v=st.mins[k],h=Math.max(6,Math.round((v/mx)*125));return'<div class="bar-col"><div class="bar-num">'+v+'m</div><div class="bar-rect" style="height:'+h+'px;background:'+cols[i%4]+'"></div><div class="bar-lbl">'+esc(k)+'</div></div>'}).join('');const dc=st.missions.filter(m=>m.d).length,tm=st.missions.length;$('m-rat').textContent=dc+'/'+tm;$('m-bar').style.width=(tm?Math.round((dc/tm)*100):0)+'%';const mw=$('m-list');mw.innerHTML='';st.missions.forEach(m=>{const r=document.createElement('div');r.className='m-row';r.innerHTML='<label style="display:flex;gap:8px;align-items:center;cursor:pointer;flex:1"><input type="checkbox" style="width:auto" data-mt="'+m.id+'"'+(m.d?' checked':'')+'/><span class="'+(m.d?'m-done':'')+'">'+esc(m.t)+'</span></label><button type="button" data-md="'+m.id+'" style="background:none;color:#94a3b8">✕</button>';mw.appendChild(r)});mw.querySelectorAll('[data-mt]').forEach(c=>c.addEventListener('change',()=>{const t=st.missions.find(x=>x.id===c.dataset.mt);if(t){t.d=c.checked;if(c.checked)st.xp+=10;save();rHdr();rProg()}}));mw.querySelectorAll('[data-md]').forEach(b=>b.addEventListener('click',()=>{st.missions=st.missions.filter(x=>x.id!==b.dataset.md);save();rProg()}))};
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!=='view-'+b.dataset.tab));if(b.dataset.tab==='progress')rProg()}));
+  $('btn-sound').addEventListener('click',()=>{st.sound=!st.sound;save();rHdr()});
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{stop();mode=b.dataset.mode;rem=MODES[mode].s;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));rTim()}));
+  document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{subj=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));rTim()}));
+  $('btn-start').addEventListener('click',()=>{if(tid){stop();rTim();return}tid=setInterval(()=>{if(rem>1){rem--;rTim()}else{rem=0;rTim();doneSes()}},1000);rTim()});
+  $('btn-reset').addEventListener('click',()=>{stop();rem=MODES[mode].s;rTim()});
+  $('btn-done').addEventListener('click',doneSes);
+  document.querySelectorAll('[data-qf]').forEach(b=>b.addEventListener('click',()=>startQ(b.dataset.qf)));
+  $('btn-next').addEventListener('click',()=>{if(qi+1>=ql.length){$('q-body').classList.add('hidden');$('q-done').classList.remove('hidden');$('q-sum').textContent='Benar '+qs+' dari '+ql.length+' soal ('+Math.round((qs/ql.length)*100)+'%) di kategori '+qf+'.'}else{qi++;rQ()}});
+  $('btn-re').addEventListener('click',()=>startQ(qf));
+  $('n-form').addEventListener('submit',e=>{e.preventDefault();const t=$('n-title').value.trim(),b=$('n-body').value.trim();if(!t||!b){toast('Isi judul dan ringkasan dulu ya.');return}st.notes.unshift({id:'n'+Date.now(),t,s:$('n-subj').value,b,p:false});st.xp+=10;const m=st.missions.find(x=>x.id==='m3');if(m)m.d=true;save();$('n-title').value='';$('n-body').value='';rHdr();rNotes();rProg();toast('Catatan tersimpan! +10 XP')});
+  $('n-search').addEventListener('input',rNotes);$('n-filter').addEventListener('change',rNotes);
+  $('m-form').addEventListener('submit',e=>{e.preventDefault();const v=$('m-in').value.trim();if(!v)return;st.missions.push({id:'m'+Date.now(),t:v,d:false});$('m-in').value='';save();rProg();toast('Misi ditambahkan.')});
+  rHdr();rTim();startQ('Semua');rNotes();rProg();
+})();
+</script>
+</body>
+</html>
